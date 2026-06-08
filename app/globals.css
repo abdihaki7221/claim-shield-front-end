@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap');
+
+.dark-mode {
+  --bg:#060a13;--bg-card:rgba(12,18,32,0.7);
+  --glass:rgba(255,255,255,0.03);--glass-hover:rgba(255,255,255,0.06);
+  --glass-border:rgba(255,255,255,0.06);--glass-border-hover:rgba(255,255,255,0.12);
+  --accent:#00d4ff;--accent-dark:#0090cc;--accent-dim:rgba(0,212,255,0.12);--accent-glow:rgba(0,212,255,0.25);
+  --danger:#ff3b5c;--danger-dim:rgba(255,59,92,0.12);
+  --warning:#ffb020;--warning-dim:rgba(255,176,32,0.12);
+  --success:#00e68a;--success-dim:rgba(0,230,138,0.12);
+  --text:#e4eaf5;--text-secondary:#b0bcd5;--text-muted:#7b8ba6;--text-dim:#3d4a66;
+  --input-bg:rgba(255,255,255,0.04);--input-text:#e4eaf5;
+  --sidebar-bg:rgba(6,10,19,0.95);--sidebar-text:#7b8ba6;--sidebar-active-bg:rgba(0,212,255,0.12);
+  --modal-overlay:rgba(0,0,0,0.6);
+  --table-header-bg:rgba(255,255,255,0.02);--table-row-hover:rgba(255,255,255,0.02);
+  --card-shadow:none;--btn-primary-text:#fff;
+  --anomaly-bg:rgba(255,59,92,0.08);--anomaly-border:rgba(255,59,92,0.2);--anomaly-text:#ffb3c0;
+  --hero-gradient:linear-gradient(135deg, #ffffff 0%, #00d4ff 40%, #0090ff 100%);
+  --toggle-off:#3d4a66;
+  color-scheme:dark;
+}
+
+.light-mode {
+  --bg:#f0f2f7;--bg-card:#ffffff;
+  --glass:rgba(255,255,255,0.85);--glass-hover:rgba(255,255,255,0.95);
+  --glass-border:rgba(0,0,0,0.1);--glass-border-hover:rgba(0,0,0,0.18);
+  --accent:#0066cc;--accent-dark:#004d99;--accent-dim:rgba(0,102,204,0.07);--accent-glow:rgba(0,102,204,0.1);
+  --danger:#dc2626;--danger-dim:rgba(220,38,38,0.06);
+  --warning:#b45309;--warning-dim:rgba(180,83,9,0.06);
+  --success:#059669;--success-dim:rgba(5,150,105,0.06);
+  --text:#0f172a;--text-secondary:#334155;--text-muted:#64748b;--text-dim:#94a3b8;
+  --input-bg:#f8fafc;--input-text:#0f172a;
+  --sidebar-bg:#ffffff;--sidebar-text:#64748b;--sidebar-active-bg:rgba(0,102,204,0.06);
+  --modal-overlay:rgba(0,0,0,0.4);
+  --table-header-bg:#f8fafc;--table-row-hover:rgba(0,0,0,0.015);
+  --card-shadow:0 1px 3px rgba(0,0,0,0.06),0 1px 2px rgba(0,0,0,0.04);--btn-primary-text:#ffffff;
+  --anomaly-bg:rgba(220,38,38,0.05);--anomaly-border:rgba(220,38,38,0.2);--anomaly-text:#991b1b;
+  --hero-gradient:linear-gradient(135deg, #0f172a 0%, #0066cc 40%, #004d99 100%);
+  --toggle-off:#cbd5e1;
+  color-scheme:light;
+}
+
+body{background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans','Inter',-apple-system,sans-serif;transition:background .3s,color .3s;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box}
+::selection{background:var(--accent-dim);color:var(--accent)}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--text-dim);border-radius:10px}
+
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes glow{0%,100%{box-shadow:0 0 20px var(--accent-glow)}50%{box-shadow:0 0 40px var(--accent-glow)}}
+@keyframes scan{0%{top:-2px}100%{top:100%}}
+input,button,textarea,select{font-family:inherit}
+
+@layer components{
+  /* Glass cards */
+  .glass{background:var(--glass);backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:16px;transition:all .3s;box-shadow:var(--card-shadow)}
+  .glass:hover{background:var(--glass-hover);border-color:var(--glass-border-hover)}
+  .glass-static{background:var(--glass);backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:16px;box-shadow:var(--card-shadow)}
+
+  /* Inputs */
+  .glass-input{background:var(--input-bg);border:1px solid var(--glass-border);border-radius:10px;padding:12px 16px;font-size:14px;color:var(--input-text);outline:none;transition:all .3s;width:100%}
+  .glass-input::placeholder{color:var(--text-muted)}.glass-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
+  .glass-input option{background:var(--bg);color:var(--text)}
+
+  /* Buttons */
+  .btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:var(--btn-primary-text);font-weight:600;padding:12px 24px;border-radius:10px;font-size:14px;display:inline-flex;align-items:center;gap:8px;border:none;cursor:pointer;box-shadow:0 4px 14px var(--accent-glow);transition:all .3s}
+  .btn-primary:hover{box-shadow:0 0 24px var(--accent-glow);transform:translateY(-1px)}.btn-primary:disabled{opacity:.5;cursor:not-allowed;transform:none}
+  .btn-secondary{background:var(--glass);border:1px solid var(--glass-border);color:var(--text-secondary);font-weight:600;padding:12px 24px;border-radius:10px;font-size:14px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;transition:all .3s;box-shadow:var(--card-shadow)}
+  .btn-secondary:hover{border-color:var(--accent);color:var(--accent)}
+  .btn-ghost{background:transparent;color:var(--text-muted);font-weight:500;padding:8px 16px;border-radius:8px;font-size:13px;border:none;cursor:pointer;transition:all .2s}
+  .btn-ghost:hover{color:var(--accent);background:var(--accent-dim)}
+
+  /* Badges */
+  .badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:600;font-family:'Fira Code',monospace;letter-spacing:.5px}
+  .badge-critical{background:var(--danger-dim);color:var(--danger);border:1px solid rgba(220,38,38,.15)}
+  .badge-high{background:var(--warning-dim);color:var(--warning);border:1px solid rgba(180,83,9,.15)}
+  .badge-medium{background:rgba(234,179,8,.08);color:#92400e;border:1px solid rgba(234,179,8,.15)}
+  .badge-low{background:var(--success-dim);color:var(--success);border:1px solid rgba(5,150,105,.15)}
+  .badge-cyan{background:var(--accent-dim);color:var(--accent);border:1px solid rgba(0,102,204,.12)}
+
+  /* Typography utilities — THE MISSING CLASSES */
+  .t-primary{color:var(--text)!important}
+  .t-secondary{color:var(--text-secondary)!important}
+  .t-muted{color:var(--text-muted)!important}
+  .t-dim{color:var(--text-dim)!important}
+  .t-accent{color:var(--accent)!important}
+  .t-danger{color:var(--danger)!important}
+  .t-success{color:var(--success)!important}
+  .t-warning{color:var(--warning)!important}
+
+  /* Font families */
+  .heading{font-family:'Plus Jakarta Sans',sans-serif}
+  .mono{font-family:'Fira Code',monospace}
+
+  /* Animations */
+  .animate-fade-in{animation:fadeIn .3s ease}.animate-slide-up{animation:slideUp .5s ease both}
+  .animate-pulse-dot{animation:pulse 2s ease infinite}.animate-float{animation:float 8s ease-in-out infinite}
+  .animate-glow{animation:glow 3s ease-in-out infinite}.animate-scan{animation:scan 1.5s linear infinite}
+}
+
+/* ─── Responsive: hide sidebar on mobile, full-width content ─── */
+@media(max-width:768px){
+  .sidebar-desktop{transform:translateX(-100%);position:fixed;z-index:60}
+  .sidebar-desktop.sidebar-open{transform:translateX(0)}
+  .main-content{margin-left:0!important}
+}
